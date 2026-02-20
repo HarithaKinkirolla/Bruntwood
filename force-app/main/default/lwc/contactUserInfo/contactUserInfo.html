@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Related User Details" icon-name="standard:user">
+        <div class="slds-p-around_medium">
+            <!-- Table displays once data is fetched -->
+            <template lwc:if={isLoaded}>
+                <!-- Display message (Success or Error) -->
+                <p class="slds-m-bottom_small">{message}</p>
+                <!-- Only display if the getter returns true -->
+                <template lwc:if={hasData}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={userList}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+            </template>
+             <!-- Spinner appears while page is loading -->
+            <template lwc:else>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>
